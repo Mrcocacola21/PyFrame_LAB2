@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <h1>Create account</h1>
+    <p class="lead">Start building your favorite books list.</p>
+    <form class="auth-form" method="post" action="/auth/register">
+        <label>
+            Username
+            <input type="text" name="username" placeholder="Choose a username" required />
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" placeholder="Choose a password" required />
+        </label>
+        <label>
+            Admin code (optional)
+            <input type="text" name="admin_code" placeholder="Leave blank for user" />
+        </label>
+        <button class="btn" type="submit">Register</button>
+    </form>
+    <p class="helper">Already have an account? <a href="/auth/login">Login</a>.</p>
+</section>
+{% endblock %}

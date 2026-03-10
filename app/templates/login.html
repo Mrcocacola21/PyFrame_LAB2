@@ -1,0 +1,22 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <h1>Login</h1>
+    <p class="lead">Access your personalized reading shelf.</p>
+    <form class="auth-form" method="post" action="/auth/login">
+        <label>
+            Username
+            <input type="text" name="username" placeholder="Your username" required />
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" placeholder="Your password" required />
+        </label>
+        <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="helper">New here? <a href="/auth/register">Create an account</a>.</p>
+</section>
+{% endblock %}

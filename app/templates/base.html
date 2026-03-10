@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Favorite Books{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+    <div class="page-bg"></div>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">BK</span>
+            <div>
+                <div class="brand-title">Favorite Books</div>
+                <div class="brand-subtitle">Curate your personal reading shelf</div>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="/books">My Books</a>
+            {% if user and user.role == "admin" %}
+                <a href="/admin/books">Admin</a>
+            {% endif %}
+            {% if user %}
+                <span class="user-pill">{{ user.username }} ({{ user.role }})</span>
+                <a class="btn-link" href="/auth/logout">Logout</a>
+            {% else %}
+                <a class="btn-link" href="/auth/login">Login</a>
+                <a class="btn-link" href="/auth/register">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="content">
+        {% if message %}
+            <div class="alert">{{ message }}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>FastAPI Lab #2 - Favorite Books List</span>
+    </footer>
+</body>
+</html>

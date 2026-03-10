@@ -1,0 +1,47 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My Books{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Welcome back, {{ user.username }}.</h1>
+        <p class="lead">Track the stories that matter to you, one title at a time.</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ books | length }}</div>
+        <div class="stat-label">Books in your list</div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Add a favorite</h2>
+    <form class="form-grid" method="post" action="/books/add">
+        <label>
+            Title
+            <input type="text" name="title" placeholder="e.g., The Master and Margarita" required />
+        </label>
+        <label>
+            Author
+            <input type="text" name="author" placeholder="e.g., Mikhail Bulgakov" required />
+        </label>
+        <button class="btn" type="submit">Add book</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Your list</h2>
+    {% if books %}
+        <div class="book-grid">
+            {% for book in books %}
+                <div class="book-card">
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">{{ book.author }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No books yet. Use the form above to start your list.</p>
+    {% endif %}
+</section>
+{% endblock %}
