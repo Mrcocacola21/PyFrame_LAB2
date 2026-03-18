@@ -1,7 +1,10 @@
 [project]
 name = "lab2"
 version = "0.1.0"
-description = "FastAPI app for lab2"
+description = "Python Frameworks"
+authors = [
+  { name = "Zienienkov Maksym" }
+]
 requires-python = ">=3.12"
 dependencies = [
   "fastapi",
